@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoPulse – Bridge the gap between data and emotion. Track, understand, and reduce your carbon footprint through a living digital ecosystem.">
+    <title>EcoPulse | Translate Carbon to Consciousness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+<!-- Background particles -->
+<div id="bg-particles-container"></div>
+
+<!-- Ambient glows -->
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="app-header" id="app-header">
+    <div class="header-inner">
+        <!-- Logo -->
+        <div class="logo" id="logo-btn" role="button" tabindex="0" aria-label="Go home">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                <defs>
+                    <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#00f2fe"/>
+                        <stop offset="100%" stop-color="#4facfe"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="16" cy="16" r="14" fill="url(#lg1)" opacity="0.15"/>
+                <path d="M16 26s-9-7-9-13a9 9 0 0 1 18 0c0 6-9 13-9 13z" fill="url(#lg1)" stroke="#00f2fe" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M10 14h3l2-3 2 6 2-3h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="logo-wordmark">Eco<span class="gradient-text">Pulse</span></span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="app-nav" aria-label="Main navigation">
+            <button class="nav-btn active" data-section="dashboard" id="nav-dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="5"/>
+                    <rect x="14" y="12" width="7" height="9"/><rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-section="actions" id="nav-actions">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Actions</span>
+            </button>
+            <button class="nav-btn" data-section="community" id="nav-community">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Community</span>
+            </button>
+        </nav>
+
+        <!-- Header Controls -->
+        <div class="header-controls">
+            <!-- Theme Toggle -->
+            <button class="ctrl-btn" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <!-- Profile Button -->
+            <button class="ctrl-btn profile-ctrl" id="profile-btn" title="Account settings" aria-label="Open settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-user">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="profile-status-dot" id="profile-dot"></span>
+            </button>
+
+            <!-- Vitality Badge -->
+            <div class="vitality-badge glass-sm" id="vitality-badge">
+                <span class="vitality-dot"></span>
+                <span class="badge-lbl">Vitality</span>
+                <span class="badge-val" id="hdr-vitality">80</span>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="ctrl-btn" id="reset-btn" title="Reset all data" aria-label="Reset" onclick="window.triggerReset()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ============================================================
+     MAIN APP
+     ============================================================ -->
+<main class="app-main">
+
+    <!-- ─── ONBOARDING ─────────────────────────────────────────── -->
+    <section id="section-onboarding" class="app-section active-section" aria-label="Onboarding">
+        <div class="onboard-wrap glass-panel">
+
+            <!-- Welcome Card -->
+            <div id="card-welcome" class="onboard-card">
+                <div class="welcome-globe-wrap">
+                    <div class="welcome-globe">
+                        <div class="globe-ring r1"></div>
+                        <div class="globe-ring r2"></div>
+                        <div class="globe-ring r3"></div>
+                        <div class="globe-core"></div>
+                    </div>
+                </div>
+                <h1 class="onboard-headline font-outfit">
+                    Transform Climate Anxiety into<br><span class="gradient-text">Empowered Action</span>
+                </h1>
+                <p class="onboard-sub">
+                    EcoPulse converts raw carbon numbers into living stories, a dynamic ecosystem avatar, and gamified collective challenges — because awareness alone doesn't change behaviour.
+                </p>
+                <button class="btn-primary" id="btn-start-onboard">
+                    Begin My Eco Narrative
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </div>
+
+            <!-- Question Wizard Card -->
+            <div id="card-questions" class="onboard-card" style="display:none">
+                <div class="progress-row">
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progress-bar" style="width:14%"></div>
+                    </div>
+                    <span class="step-chip font-outfit">Step <span id="step-num">1</span> / 7</span>
+                </div>
+                <div id="question-area"></div>
+                <div class="question-actions">
+                    <button class="btn-secondary" id="btn-back" disabled>← Back</button>
+                    <button class="btn-primary" id="btn-next">Next →</button>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div id="card-results" class="onboard-card" style="display:none">
+                <h2 class="results-heading font-outfit">Your Footprint Revealed</h2>
+                <div class="results-metrics">
+                    <div class="metric-tile glass-sm highlight-glow">
+                        <span class="metric-lbl">Earths Required</span>
+                        <span class="metric-big gradient-text font-outfit" id="res-earths">3.2</span>
+                        <span class="metric-note">if everyone lived like you</span>
+                    </div>
+                    <div class="metric-tile glass-sm">
+                        <span class="metric-lbl">Annual CO₂</span>
+                        <span class="metric-big font-outfit" id="res-co2">12.8</span>
+                        <span class="metric-note">tons CO₂ equivalent / year</span>
+                    </div>
+                </div>
+                <div class="hook-box glass-sm" id="hook-box">
+                    <h3 class="hook-title font-outfit" id="hook-title">Impact Snapshot</h3>
+                    <p class="hook-body" id="hook-body">Your results are being calculated…</p>
+                </div>
+                <p class="results-cta-note" id="results-note">Log daily eco-wins to nurse your ecosystem back to life.</p>
+                <button class="btn-primary" id="btn-enter-dashboard">
+                    Enter My EcoPulse Dashboard →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ─── DASHBOARD ──────────────────────────────────────────── -->
+    <section id="section-dashboard" class="app-section" aria-label="Dashboard" style="display:none">
+        <div class="dash-grid">
+
+            <!-- Living Avatar Card -->
+            <div class="dash-card avatar-card glass-panel">
+                <div class="card-head">
+                    <h2 class="card-title font-outfit">Living Avatar</h2>
+                    <span class="status-badge" id="eco-status-badge">Thriving</span>
+                </div>
+
+                <div class="avatar-stage" id="avatar-stage">
+                    <!-- SVG Tree Ecosystem -->
+                    <svg id="living-svg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" id="sky-top" stop-color="#001a30"/>
+                                <stop offset="100%" id="sky-bot" stop-color="#000e1a"/>
+                            </linearGradient>
+                            <radialGradient id="sun-grad">
+                                <stop offset="0%" stop-color="#00f2fe" stop-opacity="1"/>
+                                <stop offset="100%" stop-color="#4facfe" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="glow-f">
+                                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Sky background -->
+                        <rect x="0" y="0" width="400" height="380" fill="url(#sky-grad)" rx="16"/>
+
+                        <!-- Stars (only visible in dark sky) -->
+                        <g id="stars-group" opacity="0.7">
+                            <circle cx="50" cy="40" r="1" fill="#fff" opacity="0.8"/>
+                            <circle cx="120" cy="25" r="1.2" fill="#fff" opacity="0.6"/>
+                            <circle cx="220" cy="35" r="1" fill="#fff" opacity="0.9"/>
+                            <circle cx="330" cy="20" r="1.5" fill="#fff" opacity="0.5"/>
+                            <circle cx="360" cy="55" r="1" fill="#fff" opacity="0.7"/>
+                            <circle cx="80" cy="70" r="0.8" fill="#fff" opacity="0.6"/>
+                            <circle cx="290" cy="60" r="1" fill="#fff" opacity="0.8"/>
+                            <circle cx="170" cy="15" r="1.2" fill="#fff" opacity="0.5"/>
+                        </g>
+
+                        <!-- Sun / moon orb -->
+                        <circle id="sky-orb" cx="310" cy="75" r="28" fill="#ffd32a" opacity="0.55" filter="url(#glow-f)"/>
+
+                        <!-- Pollution haze clouds -->
+                        <g id="haze-clouds" opacity="0.3">
+                            <ellipse cx="90" cy="150" rx="55" ry="22" fill="#4b5563"/>
+                            <ellipse cx="310" cy="165" rx="60" ry="20" fill="#4b5563"/>
+                        </g>
+
+                        <!-- Far hills -->
+                        <ellipse cx="200" cy="330" rx="200" ry="60" fill="#0a0f1e" opacity="0.8"/>
+
+                        <!-- Ground -->
+                        <rect x="0" y="340" width="400" height="40" fill="#0b0f19" rx="0"/>
+
+                        <!-- River -->
+                        <path id="svg-river" d="M 80 350 C 130 338, 260 355, 320 342 L 340 370 L 60 370 Z" fill="#0984e3" opacity="0.75"/>
+
+                        <!-- Grass -->
+                        <ellipse id="svg-grass" cx="200" cy="342" rx="195" ry="14" fill="#10ac84"/>
+
+                        <!-- Soil cracks (degraded) -->
+                        <g id="soil-cracks" opacity="0" stroke="#c0392b" stroke-width="1.2" fill="none">
+                            <path d="M 130 355 l 12 -8 l 5 12 M 230 352 l 10 10 l 14 -12"/>
+                        </g>
+
+                        <!-- Tree trunk -->
+                        <path id="tree-trunk" d="M 193 340 L 196 245 Q 196 200 162 172 M 207 340 L 204 245 Q 204 200 238 183 M 200 285 L 200 155" stroke="#6d4c41" stroke-width="14" stroke-linecap="round" fill="none"/>
+
+                        <!-- Branches -->
+                        <path id="tree-branches" d="M 200 215 Q 235 182 265 193 M 200 235 Q 168 192 143 207 M 200 175 Q 192 143 213 122" stroke="#6d4c41" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+                        <!-- Foliage group (leaves injected via JS) -->
+                        <g id="foliage-group"></g>
+
+                        <!-- Flowers (bloom at high health) -->
+                        <g id="flowers-group" opacity="0">
+                            <circle cx="148" cy="182" r="5" fill="#fd79a8"/>
+                            <circle cx="244" cy="191" r="5" fill="#fd79a8"/>
+                            <circle cx="202" cy="142" r="6" fill="#feca57"/>
+                            <circle cx="178" cy="118" r="4.5" fill="#fd79a8"/>
+                        </g>
+
+                        <!-- Wildlife birds -->
+                        <g id="wildlife-group" opacity="0">
+                            <path d="M 95 95 Q 101 87 107 95 Q 113 87 119 95" stroke="#00f2fe" stroke-width="2" fill="none" class="bird-anim"/>
+                            <path d="M 275 75 Q 281 67 287 75 Q 293 67 299 75" stroke="#00f2fe" stroke-width="2" fill="none" class="bird-anim bird-delay"/>
+                        </g>
+
+                        <!-- Floating particles (spores, ashes) -->
+                        <g id="avatar-particles"></g>
+
+                    </svg>
+
+                    <!-- HUD overlay -->
+                    <div class="avatar-hud">
+                        <div class="hud-chip">
+                            <span class="hud-label">CO₂</span>
+                            <span class="hud-value" id="hud-co2">12.8t</span>
+                        </div>
+                        <div class="hud-chip">
+                            <span class="hud-label">Vitality</span>
+                            <span class="hud-value" id="hud-vitality">80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vitality health bar -->
+                <div class="vitality-bar-wrap">
+                    <div class="vb-labels">
+                        <span>Ecosystem Vitality</span>
+                        <span id="vb-pct-text">80%</span>
+                    </div>
+                    <div class="vb-track">
+                        <div class="vb-fill" id="vb-fill" style="width:80%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Log Card -->
+            <div class="dash-card log-card glass-panel">
+                <div class="card-head">
+                    <h2 class="card-title font-outfit">Today's Eco Wins</h2>
+                    <span class="card-sub">Tap habits you completed today</span>
+                </div>
+                <div class="quick-log-grid" id="quick-log-grid"></div>
+                <div class="wins-summary glass-sm">
+                    <h4 class="wins-title font-outfit">Logged Today</h4>
+                    <div class="wins-scroll">
+                        <ul id="wins-list"><li class="empty-notice">No wins logged yet. Tap a habit above!</li></ul>
+                    </div>
+                    <div class="wins-total font-outfit">
+                        Saved today: <span class="gradient-text wins-kg" id="wins-kg">0.0</span> kg CO₂
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="dash-card stats-card glass-panel">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-icon">🌳</span>
+                        <div class="stat-detail">
+                            <strong class="stat-val" id="stat-trees">4</strong>
+                            <span class="stat-lbl">Virtual Trees</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <div class="stat-detail">
+                            <strong class="stat-val" id="stat-streak">3 days</strong>
+                            <span class="stat-lbl">Active Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">💧</span>
+                        <div class="stat-detail">
+                            <strong class="stat-val" id="stat-bathtubs">85</strong>
+                            <span class="stat-lbl">Bathtubs Saved</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📈</span>
+                        <div class="stat-detail">
+                            <strong class="stat-val" id="stat-weekly">24.5 kg</strong>
+                            <span class="stat-lbl">Weekly CO₂ Offset</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ACTIONS ────────────────────────────────────────────── -->
+    <section id="section-actions" class="app-section" aria-label="Action Engine" style="display:none">
+        <div class="section-intro">
+            <h1 class="section-heading font-outfit">Personalized Action Engine</h1>
+            <p class="section-desc">Stack habits to heal your avatar. Every logged action restores leaves, clears the sky, and brightens the river.</p>
+        </div>
+        <div class="tier-tabs glass-sm" id="tier-tabs">
+            <button class="tier-tab active" data-tier="all">All</button>
+            <button class="tier-tab" data-tier="micro"><span class="dot-micro"></span>Micro</button>
+            <button class="tier-tab" data-tier="medium"><span class="dot-medium"></span>Medium</button>
+            <button class="tier-tab" data-tier="macro"><span class="dot-macro"></span>Macro</button>
+        </div>
+        <div class="actions-grid" id="actions-grid"></div>
+    </section>
+
+    <!-- ─── COMMUNITY ──────────────────────────────────────────── -->
+    <section id="section-community" class="app-section" aria-label="Community" style="display:none">
+        <div class="section-intro">
+            <h1 class="section-heading font-outfit">Community &amp; Collective Resonance</h1>
+            <p class="section-desc">Climate action is not a solo journey. See what your neighbours are doing and form Pods to multiply your impact.</p>
+        </div>
+        <div class="community-grid">
+            <!-- Map card -->
+            <div class="dash-card glass-panel">
+                <div class="card-head">
+                    <h2 class="card-title font-outfit">Live Pulse Map</h2>
+                    <span class="live-dot-wrap"><span class="live-dot"></span> Live</span>
+                </div>
+                <p class="card-sub" style="margin-bottom:1rem">Hover over hotspots to see local carbon savings.</p>
+                <div class="map-wrap" id="map-wrap">
+                    <canvas id="map-canvas"></canvas>
+                    <div class="map-info glass-sm" id="map-info">
+                        <h4 class="font-outfit" id="map-info-title">–</h4>
+                        <p id="map-info-users" style="font-size:.8rem;color:var(--text-secondary)"></p>
+                        <p id="map-info-offset" style="font-size:.82rem"></p>
+                    </div>
+                </div>
+                <div class="map-footer">
+                    <div><span class="mf-label">Active Pods</span><span class="mf-val">48</span></div>
+                    <div><span class="mf-label">City Offset Today</span><span class="mf-val">34.2 t CO₂</span></div>
+                </div>
+            </div>
+
+            <!-- Pods card -->
+            <div class="dash-card glass-panel">
+                <h2 class="card-title font-outfit" style="margin-bottom:.5rem">Pod Challenges</h2>
+                <p class="card-sub" style="margin-bottom:1.5rem">Join a pod to double your avatar's restoration speed.</p>
+                <div class="pods-list" id="pods-list">
+                    <!-- Pod items rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+    <p>© 2026 EcoPulse Initiative · Built with 💚 to save the biosphere</p>
+    <p class="footer-small">Location &amp; habit data is stored client-side only and never shared. WCAG 2.1 AA compliant.</p>
+</footer>
+
+<!-- ============================================================
+     SETTINGS / LOGIN MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-card glass-panel" role="dialog" aria-label="Settings" aria-modal="true">
+        <div class="modal-head">
+            <h3 class="font-outfit">Settings &amp; Profile</h3>
+            <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-tabs">
+            <button class="mtab active" data-mtab="login-tab">Profile Access</button>
+            <button class="mtab" data-mtab="prefs-tab">Eco Preferences</button>
+        </div>
+
+        <!-- Login Tab -->
+        <div class="mtab-content" id="login-tab">
+            <div class="auth-status-row glass-sm" id="auth-status-row">
+                <span>Access Mode:</span>
+                <span class="auth-status-val" id="auth-status-val">Guest</span>
+            </div>
+            <form id="auth-form" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="auth-user">Username / Email</label>
+                    <input type="text" id="auth-user" class="form-input" placeholder="e.g. greencommuter24" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="auth-pass">Password</label>
+                    <input type="password" id="auth-pass" class="form-input" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary btn-sm" id="auth-submit">Login / Register</button>
+                    <button type="button" class="btn-secondary btn-sm" id="auth-logout" style="display:none">Log Out</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Prefs Tab -->
+        <div class="mtab-content" id="prefs-tab" style="display:none">
+            <div class="modal-form">
+                <div class="form-group">
+                    <label class="form-label" for="pref-zip">Local Area (City / Zip)</label>
+                    <input type="text" id="pref-zip" class="form-input" placeholder="e.g. Seattle or 98101">
+                    <span class="form-hint">Adjusts the Pulse Map region shown.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pref-household">Household Size</label>
+                    <select id="pref-household" class="form-input form-select">
+                        <option value="1">Solo (1 person)</option>
+                        <option value="2" selected>Small family (2–3)</option>
+                        <option value="4">Large family (4–5)</option>
+                        <option value="6">Co-living (6+)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pref-focus">Primary Eco Focus</label>
+                    <select id="pref-focus" class="form-input form-select">
+                        <option value="all">Balanced (All Tiers)</option>
+                        <option value="micro">Micro Wins</option>
+                        <option value="medium">Medium Habits</option>
+                        <option value="macro">High-Impact Macro</option>
+                    </select>
+                </div>
+                <button class="btn-primary btn-sm" id="save-prefs" style="width:100%;margin-top:.5rem">
+                    Save Preferences
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
